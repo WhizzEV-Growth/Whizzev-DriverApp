@@ -1,0 +1,81 @@
+buildscript {
+    ext.kotlin_version = '2.1.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // FIX 1: Update AGP to 8.9.1 to satisfy androidx.browser requirements
+        classpath 'com.android.tools.build:gradle:8.9.1'
+        classpath 'com.google.gms:google-services:4.3.15'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    // --- GLOBAL COMPATIBILITY FIXES ---
+    // This block applies to ALL plugins (file_picker, cc_avenue, etc.) automatically
+    afterEvaluate { project ->
+
+        // FIX 2: Force all plugins to use Compile SDK 36
+        // This fixes the "lStar not found" error in cc_avenue
+        if (project.hasProperty('android')) {
+            project.android {
+                compileSdkVersion 36
+            }
+        }
+
+        // FIX 3: Force Java 11 for Java Compilers
+        // This fixes the "cannot find symbol Registrar" error in file_picker
+        if (project.tasks.findByName('compileDebugJavaWithJavac')) {
+            project.tasks.withType(JavaCompile) {
+                options.compilerArgs += ["-Xlint:-options"]
+                sourceCompatibility = JavaVersion.VERSION_11
+                targetCompatibility = JavaVersion.VERSION_11
+            }
+        }
+
+        // FIX 4: Force Java 11 for Kotlin Compilers
+        if (project.tasks.findByName('compileDebugKotlin')) {
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
+                kotlinOptions {
+                    jvmTarget = "11"
+                }
+            }
+        }
+
+        // FIX 5: Add missing Namespaces for old plugins
+        if (project.plugins.hasPlugin('com.android.library')) {
+            def android = project.extensions.findByName('android')
+            if (android != null) {
+                if (android.namespace == null || android.namespace == 'null') {
+                    if (project.group != null) {
+                        android.namespace = project.group.toString()
+                    } else {
+                        android.namespace = "com.example.${project.name}"
+                    }
+                }
+            }
+        }
+    }
+    // --- END OF FIXES ---
+}
+
+rootProject.buildDir = '../build'
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

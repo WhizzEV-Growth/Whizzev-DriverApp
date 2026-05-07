@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "251544009745",
+    "project_id": "whizzev-production",
+    "storage_bucket": "whizzev-production.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:251544009745:android:994f71fa805cdaa15905b0",
+        "android_client_info": {
+          "package_name": "com.WhizzEV.prod"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8q0dg6T1E-B0rS4sOqBzmHITJ2CEk0L8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:251544009745:android:f29cfbd7142e3b075905b0",
+        "android_client_info": {
+          "package_name": "com.Whizz_ev.prod"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8q0dg6T1E-B0rS4sOqBzmHITJ2CEk0L8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:251544009745:android:07ac80077c24d2215905b0",
+        "android_client_info": {
+          "package_name": "com.rjuhasta.whizz_ev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8q0dg6T1E-B0rS4sOqBzmHITJ2CEk0L8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

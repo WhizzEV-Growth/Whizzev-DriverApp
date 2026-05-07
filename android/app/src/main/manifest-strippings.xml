@@ -1,0 +1,6 @@
+cat > android/app/src/main/manifest-strippings.xml <<'EOF'
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools">
+<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove"/>
+</manifest>
+    EOF
